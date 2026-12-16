@@ -40,9 +40,9 @@ The workflow supports:
 - [Common use cases and tutorial](#common-use-cases-and-tutorial)
 - [Output files](#output-files)
 - [Repository layout](#repository-layout)
-- [Troubleshooting](#troubleshooting)
 - [License](#license)
-
+- [Cite](#cite)
+  
 ---
 
 ## Installation
