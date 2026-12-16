@@ -144,9 +144,7 @@ Outputs are written under:
 analyses/<name>/
 ```
 
-**Important**: chromosome identifiers must agree
-
-Repeat annotations may identify a chromosome or scaffold using either the `chr` value or its corresponding `name` value from the genome metadata. TEleVIZion resolves `name` aliases back to canonical `chr` identifiers. `--chromtoplot` still expects canonical `chr` identifiers rather than display labels.
+**Important**: chromosome identifiers must agree. Repeat annotations may identify a chromosome or scaffold using either the `chr` value or its corresponding `name` value from the genome metadata. TEleVIZion resolves `name` aliases back to canonical `chr` identifiers. `--chromtoplot` still expects canonical `chr` identifiers rather than display labels.
 
 For a guided example that starts from genome files and builds the required inputs, see the [tutorial](analyses/README.md).
 
@@ -542,61 +540,10 @@ Important code paths:
 - `scripts/utils/create_gc_content.py`: GC-content helper.
 - `scripts/utils/create_gene_content.py`: gene-content helper.
 
----
-
-## Troubleshooting
-
-### The karyotype is empty or chromosomes are missing
-
-Check that chromosome IDs in the annotation match either the `chr` or `name` column of the genome metadata. Unmatched identifiers are skipped and listed in the run log.
-
-Also remember that `--chromtoplot` expects these IDs, not the display labels in `name`, unless the two are identical.
-
-### A palette run reports a missing class
-
-When a custom palette is used, ensure that every selected class is represented by the palette.
-
-If `Ambiguous` is included in your class order, make sure it has a palette entry too.
-
-### A zoom run fails or appears empty
-
-Check that:
-
-1. the chromosome ID exists in the genome metadata;
-2. the coordinates lie inside the chromosome bounds;
-3. the interval overlaps generated windows;
-4. the selected `--windowsize` is appropriate for the region.
-
-Try a smaller window size or a wider zoom interval.
-
-### RepeatMasker without Kimura
-
-A Kimura file is optional.
-
-Without `--kimura`, TEleVIZion builds an identity-like summary from the per-insertion percent divergence in the RepeatMasker `.out` file.
-
-Supply a RepeatMasker divergence summary with `--kimura` when you specifically want the Kimura/K2P panel.
-
-### Matplotlib cache warnings
-
-If the Matplotlib cache directory is not writable:
-
-```bash
-mkdir -p .cache/matplotlib
-MPLCONFIGDIR=.cache/matplotlib python3 scripts/televizion_cli.py --help
-```
-
-### Missing R packages
-
-The karyotype stage requires `karyoploteR`, `GenomicRanges`, `IRanges`, and `optparse`.
-
-If you are using the Conda environment, try:
-
-```bash
-conda env update -f environment.yml --prune
-```
----
-
 ## License
 
 TEleVIZion is distributed under the GNU General Public License v3. See [LICENSE.md](LICENSE.md) for the full licence text.
+
+## Cite 
+
+Chenal C. TEleVIZion: genome-wide visualisation of transposable elements and repetitive DNA. Wellcome Open Res 2026, 11:1185 (https://doi.org/10.12688/wellcomeopenres.28289.1)
